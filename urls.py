@@ -1,0 +1,5 @@
+BASE_URL = "https://qa-stellarburgers.education-services.ru"
+REGISTER = BASE_URL + "/api/auth/register"
+USER = BASE_URL + "/api/auth/user"
+INGREDIENTS = BASE_URL + "/api/ingredients"
+ORDERS = BASE_URL + "/api/orders"
