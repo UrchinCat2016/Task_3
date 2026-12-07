@@ -25,25 +25,9 @@ class MainPage(BasePage):
     @allure.step("Добавить ингредиент в конструктор: {name}")
     def add_ingredient(self, name):
         before = self.ingredient_count(name)
-        source = self.visible((By.XPATH, MainLocators.INGREDIENT.format(name)))
-        self.driver.execute_script("arguments[0].scrollIntoView({block:'center'})", source)
-        target = self.visible(MainLocators.BASKET)
-        self.driver.execute_script("""
-            const [source, target] = arguments, data = new DataTransfer();
-            const send = (element, type) => {
-                const rect = element.getBoundingClientRect();
-                element.dispatchEvent(new DragEvent(type, {
-                    bubbles: true, cancelable: true, dataTransfer: data,
-                    clientX: rect.x + rect.width / 2,
-                    clientY: rect.y + rect.height / 2
-                }));
-            };
-            send(source, 'dragstart');
-            send(target, 'dragenter');
-            send(target, 'dragover');
-            send(target, 'drop');
-            send(source, 'dragend');
-        """, source, target)
+        self.drag_and_drop(
+            (By.XPATH, MainLocators.INGREDIENT.format(name)), MainLocators.BASKET
+        )
         self.wait.until(lambda driver: self.ingredient_count(name) > before)
 
     @allure.step("Открыть детали ингредиента: {name}")

@@ -21,6 +21,5 @@ class ResetPage(BasePage):
 
     @allure.step("Проверить фокус и подсветку поля пароля")
     def password_is_active(self):
-        field = self.visible(ResetLocators.PASSWORD)
         classes = self.visible(ResetLocators.PASSWORD_CONTAINER).get_attribute("class")
-        return "input_status_active" in classes and self.driver.switch_to.active_element == field
+        return "input_status_active" in classes and self.is_focused(ResetLocators.PASSWORD)

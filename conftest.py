@@ -4,6 +4,7 @@ import pytest
 from api import StellarApi
 from data import BROWSERS
 from helpers import BrowserFactory, make_user
+from pages.base_page import BasePage
 from pages.login_page import LoginPage
 
 
@@ -53,4 +54,4 @@ def pytest_runtest_makereport(item, call):
     report = outcome.get_result()
     browser = item.funcargs.get("driver")
     if report.when == "call" and browser is not None:
-        allure.attach(browser.get_screenshot_as_png(), "Экран после проверки", allure.attachment_type.PNG)
+        allure.attach(BasePage(browser).screenshot(), "Экран после проверки", allure.attachment_type.PNG)

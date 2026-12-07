@@ -44,6 +44,35 @@ class BasePage:
         element.clear()
         element.send_keys(getattr(value, "value", value))
 
+    @allure.step("Перетащить элемент")
+    def drag_and_drop(self, source_locator, target_locator):
+        source = self.visible(source_locator)
+        self.driver.execute_script("arguments[0].scrollIntoView({block:'center'})", source)
+        target = self.visible(target_locator)
+        self.driver.execute_script("""
+            const [source, target] = arguments, data = new DataTransfer();
+            const send = (element, type) => {
+                const rect = element.getBoundingClientRect();
+                element.dispatchEvent(new DragEvent(type, {
+                    bubbles: true, cancelable: true, dataTransfer: data,
+                    clientX: rect.x + rect.width / 2,
+                    clientY: rect.y + rect.height / 2
+                }));
+            };
+            send(source, 'dragstart');
+            send(target, 'dragenter');
+            send(target, 'dragover');
+            send(target, 'drop');
+            send(source, 'dragend');
+        """, source, target)
+
+    @allure.step("Проверить фокус элемента")
+    def is_focused(self, locator):
+        return self.driver.switch_to.active_element == self.visible(locator)
+
+    def screenshot(self):
+        return self.driver.get_screenshot_as_png()
+
     @allure.step("Перейти в конструктор")
     def go_to_constructor(self):
         self.click(CommonLocators.CONSTRUCTOR)
